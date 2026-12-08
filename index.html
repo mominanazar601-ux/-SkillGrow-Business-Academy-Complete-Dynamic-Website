@@ -1,0 +1,2158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SkillGrow Business Academy - Build Your Skills. Grow Your Business. Shape Your Future.">
+<title>SkillGrow Business Academy</title>
+<style>
+/* ============ RESET & BASE ============ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --primary: #0a2540;
+  --primary-light: #1e3a8a;
+  --blue: #2563eb;
+  --blue-light: #3b82f6;
+  --gold: #d4af37;
+  --gold-light: #f5c842;
+  --gold-dark: #b8941f;
+  --white: #ffffff;
+  --cream: #fdfaf3;
+  --dark: #0f172a;
+  --gray: #64748b;
+  --light-gray: #f1f5f9;
+  --gradient-gold: linear-gradient(135deg, #d4af37 0%, #f5c842 50%, #d4af37 100%);
+  --gradient-blue: linear-gradient(135deg, #0a2540 0%, #1e3a8a 50%, #2563eb 100%);
+  --gradient-lux: linear-gradient(135deg, #0a2540 0%, #1e3a8a 40%, #d4af37 100%);
+  --shadow-sm: 0 2px 8px rgba(10,37,64,0.08);
+  --shadow-md: 0 8px 24px rgba(10,37,64,0.12);
+  --shadow-lg: 0 20px 60px rgba(10,37,64,0.18);
+  --shadow-gold: 0 10px 30px rgba(212,175,55,0.35);
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--cream);
+  color: var(--dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; border: none; font-family: inherit; }
+img { max-width: 100%; display: block; }
+
+/* ============ SCROLLBAR ============ */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--light-gray); }
+::-webkit-scrollbar-thumb { background: var(--gradient-gold); border-radius: 10px; }
+
+/* ============ LOADER ============ */
+.loader {
+  position: fixed; inset: 0; background: var(--primary);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 9999; transition: opacity 0.6s, visibility 0.6s;
+}
+.loader.hidden { opacity: 0; visibility: hidden; }
+.loader-logo {
+  font-size: 2.5rem; font-weight: 800; color: var(--gold);
+  letter-spacing: 2px; animation: pulse 1.5s infinite;
+}
+.loader-logo span { color: var(--white); }
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.08); opacity: 0.85; }
+}
+
+/* ============ NAVBAR ============ */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(255,255,255,0.95); backdrop-filter: blur(20px);
+  padding: 18px 5%; display: flex; justify-content: space-between; align-items: center;
+  box-shadow: var(--shadow-sm); transition: all 0.4s;
+}
+.navbar.scrolled { padding: 12px 5%; box-shadow: var(--shadow-md); }
+.logo {
+  font-size: 1.6rem; font-weight: 800; color: var(--primary);
+  display: flex; align-items: center; gap: 8px;
+}
+.logo-icon {
+  width: 42px; height: 42px; background: var(--gradient-gold);
+  border-radius: 12px; display: flex; align-items: center; justify-content: center;
+  color: var(--primary); font-size: 1.3rem; font-weight: 900;
+  box-shadow: var(--shadow-gold);
+}
+.logo-text span { color: var(--gold); }
+.nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
+.nav-links a {
+  font-weight: 500; color: var(--primary); position: relative;
+  padding: 6px 0; transition: color 0.3s;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: 0; left: 0;
+  width: 0; height: 2px; background: var(--gold); transition: width 0.3s;
+}
+.nav-links a:hover { color: var(--gold-dark); }
+.nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+.nav-actions { display: flex; gap: 12px; align-items: center; }
+.btn {
+  padding: 11px 24px; border-radius: 50px; font-weight: 600;
+  transition: all 0.35s cubic-bezier(.4,0,.2,1); display: inline-flex;
+  align-items: center; gap: 8px; font-size: 0.95rem;
+}
+.btn-primary {
+  background: var(--gradient-gold); color: var(--primary);
+  box-shadow: var(--shadow-gold);
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(212,175,55,0.5); }
+.btn-outline {
+  background: transparent; color: var(--primary);
+  border: 2px solid var(--primary);
+}
+.btn-outline:hover { background: var(--primary); color: var(--gold); }
+.btn-blue { background: var(--gradient-blue); color: var(--white); }
+.btn-blue:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.menu-toggle { display: none; background: none; font-size: 1.6rem; color: var(--primary); }
+
+/* ============ PAGE SYSTEM ============ */
+.page { display: none; padding-top: 80px; animation: fadeIn 0.6s ease; }
+.page.active { display: block; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============ HERO ============ */
+.hero {
+  min-height: 92vh; background: var(--gradient-blue);
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; padding: 60px 5%;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 80% 30%, rgba(212,175,55,0.25) 0%, transparent 50%),
+              radial-gradient(circle at 20% 80%, rgba(37,99,235,0.3) 0%, transparent 50%);
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+.hero-content {
+  position: relative; z-index: 2; max-width: 680px; color: var(--white);
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(212,175,55,0.15); border: 1px solid rgba(212,175,55,0.4);
+  padding: 8px 18px; border-radius: 50px; font-size: 0.9rem;
+  color: var(--gold-light); margin-bottom: 24px;
+  animation: slideDown 0.8s ease;
+}
+.hero-badge .dot {
+  width: 8px; height: 8px; background: var(--gold); border-radius: 50%;
+  animation: blink 1.5s infinite;
+}
+@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+@keyframes slideDown { from{opacity:0;transform:translateY(-20px);} to{opacity:1;transform:translateY(0);} }
+.hero h1 {
+  font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 800;
+  line-height: 1.15; margin-bottom: 24px; letter-spacing: -1px;
+  animation: slideUp 0.9s ease;
+}
+.hero h1 .gold {
+  background: var(--gradient-gold); -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent; background-clip: text;
+  display: inline-block;
+}
+@keyframes slideUp { from{opacity:0;transform:translateY(30px);} to{opacity:1;transform:translateY(0);} }
+.hero p {
+  font-size: 1.15rem; color: rgba(255,255,255,0.85);
+  margin-bottom: 36px; max-width: 560px;
+  animation: slideUp 1s ease 0.2s backwards;
+}
+.hero-buttons {
+  display: flex; gap: 16px; flex-wrap: wrap;
+  animation: slideUp 1.1s ease 0.4s backwards;
+}
+.hero-stats {
+  display: flex; gap: 40px; margin-top: 60px; flex-wrap: wrap;
+  animation: slideUp 1.2s ease 0.6s backwards;
+}
+.hero-stat h3 {
+  font-size: 2.2rem; color: var(--gold); font-weight: 800;
+}
+.hero-stat p { color: rgba(255,255,255,0.75); font-size: 0.9rem; }
+.hero-visual {
+  position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+  width: 480px; height: 480px; z-index: 1;
+}
+.floating-card {
+  position: absolute; background: rgba(255,255,255,0.1); backdrop-filter: blur(15px);
+  border: 1px solid rgba(255,255,255,0.2); border-radius: 20px;
+  padding: 20px; color: var(--white);
+  animation: float 6s ease-in-out infinite;
+}
+.floating-card.c1 { top: 10%; left: 10%; width: 200px; animation-delay: 0s; }
+.floating-card.c2 { top: 50%; right: 5%; width: 220px; animation-delay: 1.5s; }
+.floating-card.c3 { bottom: 10%; left: 20%; width: 180px; animation-delay: 3s; }
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+.floating-card .icon {
+  width: 45px; height: 45px; background: var(--gradient-gold);
+  border-radius: 12px; display: flex; align-items: center; justify-content: center;
+  color: var(--primary); font-size: 1.3rem; margin-bottom: 12px;
+}
+.floating-card h4 { font-size: 1rem; margin-bottom: 4px; }
+.floating-card p { font-size: 0.8rem; color: rgba(255,255,255,0.7); }
+
+/* ============ SECTIONS ============ */
+.section { padding: 90px 5%; }
+.section-head { text-align: center; max-width: 700px; margin: 0 auto 60px; }
+.section-tag {
+  display: inline-block; background: rgba(212,175,55,0.12);
+  color: var(--gold-dark); padding: 6px 18px; border-radius: 50px;
+  font-size: 0.85rem; font-weight: 600; margin-bottom: 16px;
+  letter-spacing: 1px; text-transform: uppercase;
+}
+.section-head h2 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800;
+  color: var(--primary); margin-bottom: 16px; letter-spacing: -0.5px;
+}
+.section-head h2 span { color: var(--gold-dark); }
+.section-head p { color: var(--gray); font-size: 1.05rem; }
+
+/* ============ SKILLS GRID ============ */
+.skills-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px; max-width: 1300px; margin: 0 auto;
+}
+.skill-card {
+  background: var(--white); border-radius: 20px; padding: 32px 24px;
+  text-align: center; transition: all 0.4s cubic-bezier(.4,0,.2,1);
+  border: 1px solid rgba(10,37,64,0.06); position: relative; overflow: hidden;
+}
+.skill-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: var(--gradient-gold); transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s;
+}
+.skill-card:hover {
+  transform: translateY(-10px); box-shadow: var(--shadow-lg);
+}
+.skill-card:hover::before { transform: scaleX(1); }
+.skill-icon {
+  width: 72px; height: 72px; margin: 0 auto 20px;
+  background: var(--gradient-blue); border-radius: 18px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem; color: var(--gold); transition: all 0.4s;
+  box-shadow: var(--shadow-md);
+}
+.skill-card:hover .skill-icon {
+  background: var(--gradient-gold); color: var(--primary);
+  transform: rotate(-8deg) scale(1.1);
+}
+.skill-card h3 { color: var(--primary); font-size: 1.15rem; margin-bottom: 10px; }
+.skill-card p { color: var(--gray); font-size: 0.9rem; }
+
+/* ============ COURSES ============ */
+.courses-filter {
+  display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+.filter-btn {
+  padding: 10px 22px; background: var(--white); border-radius: 50px;
+  color: var(--primary); font-weight: 500; transition: all 0.3s;
+  border: 1px solid rgba(10,37,64,0.1);
+}
+.filter-btn:hover, .filter-btn.active {
+  background: var(--gradient-blue); color: var(--white);
+  border-color: transparent; box-shadow: var(--shadow-md);
+}
+.search-bar {
+  max-width: 500px; margin: 0 auto 30px; position: relative;
+}
+.search-bar input {
+  width: 100%; padding: 14px 20px 14px 50px; border-radius: 50px;
+  border: 2px solid rgba(10,37,64,0.1); background: var(--white);
+  font-size: 1rem; transition: all 0.3s;
+}
+.search-bar input:focus {
+  outline: none; border-color: var(--gold); box-shadow: 0 0 0 4px rgba(212,175,55,0.15);
+}
+.search-bar::before {
+  content: '🔍'; position: absolute; left: 20px; top: 50%;
+  transform: translateY(-50%); font-size: 1.1rem;
+}
+.courses-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 28px; max-width: 1300px; margin: 0 auto;
+}
+.course-card {
+  background: var(--white); border-radius: 20px; overflow: hidden;
+  transition: all 0.4s cubic-bezier(.4,0,.2,1);
+  border: 1px solid rgba(10,37,64,0.06);
+  cursor: pointer;
+}
+.course-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-lg); }
+.course-img {
+  height: 180px; position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 4rem; color: var(--white);
+}
+.course-img.c1 { background: linear-gradient(135deg, #1e3a8a, #3b82f6); }
+.course-img.c2 { background: linear-gradient(135deg, #0a2540, #d4af37); }
+.course-img.c3 { background: linear-gradient(135deg, #7c3aed, #ec4899); }
+.course-img.c4 { background: linear-gradient(135deg, #059669, #10b981); }
+.course-img.c5 { background: linear-gradient(135deg, #dc2626, #f59e0b); }
+.course-img.c6 { background: linear-gradient(135deg, #0891b2, #06b6d4); }
+.course-img.c7 { background: linear-gradient(135deg, #4f46e5, #8b5cf6); }
+.course-img.c8 { background: linear-gradient(135deg, #b45309, #d4af37); }
+.course-badge {
+  position: absolute; top: 14px; left: 14px;
+  background: var(--gradient-gold); color: var(--primary);
+  padding: 5px 14px; border-radius: 50px; font-size: 0.75rem;
+  font-weight: 700; text-transform: uppercase;
+}
+.course-badge.free { background: var(--white); color: var(--primary); }
+.course-body { padding: 22px; }
+.course-cat {
+  color: var(--gold-dark); font-size: 0.8rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;
+}
+.course-body h3 {
+  color: var(--primary); font-size: 1.15rem; margin-bottom: 10px;
+  font-weight: 700;
+}
+.course-body > p {
+  color: var(--gray); font-size: 0.88rem; margin-bottom: 16px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.course-meta {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 16px; border-top: 1px solid rgba(10,37,64,0.08);
+  font-size: 0.85rem; color: var(--gray);
+}
+.course-meta .rating { color: var(--gold-dark); font-weight: 600; }
+.course-price {
+  font-size: 1.3rem; font-weight: 800; color: var(--primary);
+  margin: 14px 0;
+}
+.course-price .old {
+  font-size: 0.9rem; color: var(--gray); text-decoration: line-through;
+  font-weight: 500; margin-right: 8px;
+}
+.course-price.free-price { color: #059669; }
+
+/* ============ STATS ============ */
+.stats-section {
+  background: var(--gradient-blue); color: var(--white);
+  padding: 70px 5%; position: relative; overflow: hidden;
+}
+.stats-section::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 30% 50%, rgba(212,175,55,0.2), transparent 60%);
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px; max-width: 1200px; margin: 0 auto; position: relative; z-index: 2;
+}
+.stat-item { text-align: center; }
+.stat-item h3 {
+  font-size: 3rem; font-weight: 800; color: var(--gold);
+  margin-bottom: 8px;
+}
+.stat-item p { font-size: 1rem; color: rgba(255,255,255,0.85); }
+
+/* ============ TESTIMONIALS ============ */
+.testimonials {
+  background: var(--cream);
+}
+.testimonial-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 28px; max-width: 1300px; margin: 0 auto;
+}
+.testimonial-card {
+  background: var(--white); padding: 32px; border-radius: 20px;
+  box-shadow: var(--shadow-sm); transition: all 0.4s;
+  position: relative; border: 1px solid rgba(10,37,64,0.05);
+}
+.testimonial-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+.testimonial-card::before {
+  content: '"'; position: absolute; top: 10px; right: 24px;
+  font-size: 5rem; color: var(--gold); opacity: 0.2; font-family: Georgia;
+}
+.testimonial-text {
+  color: var(--dark); font-style: italic; margin-bottom: 24px;
+  line-height: 1.7;
+}
+.testimonial-author { display: flex; align-items: center; gap: 14px; }
+.author-avatar {
+  width: 55px; height: 55px; border-radius: 50%;
+  background: var(--gradient-gold); display: flex;
+  align-items: center; justify-content: center;
+  color: var(--primary); font-weight: 800; font-size: 1.2rem;
+}
+.author-info h4 { color: var(--primary); font-size: 1rem; }
+.author-info p { color: var(--gray); font-size: 0.85rem; }
+.stars { color: var(--gold); margin-bottom: 12px; }
+
+/* ============ INSTRUCTORS ============ */
+.instructors-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 28px; max-width: 1300px; margin: 0 auto;
+}
+.instructor-card {
+  background: var(--white); border-radius: 20px; overflow: hidden;
+  transition: all 0.4s; text-align: center;
+  border: 1px solid rgba(10,37,64,0.06);
+}
+.instructor-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-lg); }
+.instructor-img {
+  height: 220px; background: var(--gradient-blue);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 5rem; color: var(--gold); position: relative;
+}
+.instructor-img::after {
+  content: ''; position: absolute; bottom: -20px; left: 50%;
+  transform: translateX(-50%); width: 40px; height: 40px;
+  background: var(--gradient-gold); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.instructor-info { padding: 28px 20px; }
+.instructor-info h3 { color: var(--primary); margin-bottom: 6px; }
+.instructor-info .role { color: var(--gold-dark); font-size: 0.9rem; margin-bottom: 14px; font-weight: 600; }
+.instructor-info p { color: var(--gray); font-size: 0.88rem; margin-bottom: 16px; }
+.instructor-social { display: flex; gap: 10px; justify-content: center; }
+.instructor-social a {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--light-gray); display: flex;
+  align-items: center; justify-content: center;
+  transition: all 0.3s; color: var(--primary);
+}
+.instructor-social a:hover { background: var(--gradient-gold); transform: translateY(-3px); }
+
+/* ============ BLOG ============ */
+.blog-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 28px; max-width: 1300px; margin: 0 auto;
+}
+.blog-card {
+  background: var(--white); border-radius: 20px; overflow: hidden;
+  transition: all 0.4s; cursor: pointer;
+  border: 1px solid rgba(10,37,64,0.06);
+}
+.blog-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+.blog-img {
+  height: 180px; background: var(--gradient-lux);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem; color: var(--gold);
+}
+.blog-body { padding: 24px; }
+.blog-date { color: var(--gold-dark); font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; }
+.blog-body h3 { color: var(--primary); margin-bottom: 10px; font-size: 1.15rem; }
+.blog-body p { color: var(--gray); font-size: 0.9rem; margin-bottom: 14px; }
+.read-more { color: var(--blue); font-weight: 600; font-size: 0.9rem; }
+
+/* ============ CONTACT ============ */
+.contact-wrap {
+  display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px;
+  max-width: 1200px; margin: 0 auto;
+}
+.contact-info {
+  background: var(--gradient-blue); color: var(--white);
+  padding: 40px; border-radius: 20px;
+}
+.contact-info h3 { font-size: 1.6rem; margin-bottom: 16px; }
+.contact-info > p { color: rgba(255,255,255,0.85); margin-bottom: 30px; }
+.contact-item {
+  display: flex; gap: 14px; margin-bottom: 22px; align-items: flex-start;
+}
+.contact-item .icon {
+  width: 44px; height: 44px; background: var(--gradient-gold);
+  border-radius: 12px; display: flex; align-items: center;
+  justify-content: center; color: var(--primary); font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.contact-item h4 { font-size: 0.9rem; color: var(--gold-light); margin-bottom: 4px; }
+.contact-item p { color: rgba(255,255,255,0.9); font-size: 0.95rem; }
+.contact-form {
+  background: var(--white); padding: 40px; border-radius: 20px;
+  box-shadow: var(--shadow-md);
+}
+.form-group { margin-bottom: 20px; }
+.form-group label {
+  display: block; margin-bottom: 8px; color: var(--primary);
+  font-weight: 600; font-size: 0.9rem;
+}
+.form-group input, .form-group textarea, .form-group select {
+  width: 100%; padding: 12px 16px; border: 2px solid rgba(10,37,64,0.1);
+  border-radius: 12px; font-size: 0.95rem; transition: all 0.3s;
+  background: var(--cream); font-family: inherit;
+}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+  outline: none; border-color: var(--gold); background: var(--white);
+  box-shadow: 0 0 0 4px rgba(212,175,55,0.12);
+}
+.form-group textarea { resize: vertical; min-height: 120px; }
+
+/* ============ MODAL ============ */
+.modal {
+  position: fixed; inset: 0; background: rgba(10,37,64,0.75);
+  backdrop-filter: blur(8px); display: none; align-items: center;
+  justify-content: center; z-index: 2000; padding: 20px;
+  animation: fadeIn 0.3s;
+}
+.modal.active { display: flex; }
+.modal-content {
+  background: var(--white); border-radius: 24px; padding: 40px;
+  max-width: 480px; width: 100%; max-height: 90vh; overflow-y: auto;
+  position: relative; animation: zoomIn 0.4s cubic-bezier(.4,0,.2,1);
+}
+@keyframes zoomIn { from{opacity:0;transform:scale(0.85);} to{opacity:1;transform:scale(1);} }
+.modal-close {
+  position: absolute; top: 16px; right: 16px; width: 36px; height: 36px;
+  border-radius: 50%; background: var(--light-gray); display: flex;
+  align-items: center; justify-content: center; font-size: 1.2rem;
+  transition: all 0.3s;
+}
+.modal-close:hover { background: var(--primary); color: var(--white); transform: rotate(90deg); }
+.modal h2 { color: var(--primary); margin-bottom: 8px; font-size: 1.8rem; }
+.modal .subtitle { color: var(--gray); margin-bottom: 24px; }
+.modal-tabs { display: flex; gap: 10px; margin-bottom: 24px; }
+.modal-tab {
+  flex: 1; padding: 12px; background: var(--light-gray);
+  border-radius: 12px; font-weight: 600; color: var(--gray);
+  transition: all 0.3s;
+}
+.modal-tab.active { background: var(--gradient-blue); color: var(--white); }
+
+/* ============ DASHBOARD ============ */
+.dashboard-wrap {
+  display: grid; grid-template-columns: 260px 1fr; gap: 30px;
+  max-width: 1400px; margin: 0 auto; padding: 30px 5%;
+}
+.sidebar {
+  background: var(--white); border-radius: 20px; padding: 24px;
+  height: fit-content; box-shadow: var(--shadow-sm);
+  position: sticky; top: 100px;
+}
+.sidebar-user {
+  text-align: center; padding-bottom: 20px;
+  border-bottom: 1px solid rgba(10,37,64,0.08); margin-bottom: 20px;
+}
+.sidebar-avatar {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: var(--gradient-gold); margin: 0 auto 12px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--primary); font-size: 2rem; font-weight: 800;
+}
+.sidebar-user h3 { color: var(--primary); margin-bottom: 4px; }
+.sidebar-user p { color: var(--gray); font-size: 0.85rem; }
+.sidebar-menu { list-style: none; }
+.sidebar-menu li {
+  padding: 12px 16px; border-radius: 12px; margin-bottom: 6px;
+  cursor: pointer; transition: all 0.3s; display: flex;
+  align-items: center; gap: 12px; color: var(--primary);
+  font-weight: 500;
+}
+.sidebar-menu li:hover { background: var(--light-gray); }
+.sidebar-menu li.active { background: var(--gradient-blue); color: var(--white); }
+.dashboard-main {
+  background: var(--white); border-radius: 20px; padding: 30px;
+  box-shadow: var(--shadow-sm);
+}
+.dash-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 30px; flex-wrap: wrap; gap: 16px;
+}
+.dash-header h2 { color: var(--primary); font-size: 1.8rem; }
+.stat-cards {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px; margin-bottom: 30px;
+}
+.stat-card {
+  padding: 22px; border-radius: 16px; color: var(--white);
+  position: relative; overflow: hidden;
+}
+.stat-card.blue { background: var(--gradient-blue); }
+.stat-card.gold { background: var(--gradient-gold); color: var(--primary); }
+.stat-card.purple { background: linear-gradient(135deg, #7c3aed, #ec4899); }
+.stat-card.green { background: linear-gradient(135deg, #059669, #10b981); }
+.stat-card .icon {
+  position: absolute; right: -10px; bottom: -10px;
+  font-size: 5rem; opacity: 0.15;
+}
+.stat-card h4 { font-size: 0.85rem; opacity: 0.9; margin-bottom: 8px; }
+.stat-card .num { font-size: 2rem; font-weight: 800; }
+.progress-list { margin-top: 20px; }
+.progress-item {
+  background: var(--cream); padding: 18px; border-radius: 14px;
+  margin-bottom: 14px; transition: all 0.3s;
+}
+.progress-item:hover { transform: translateX(5px); box-shadow: var(--shadow-sm); }
+.progress-head { display: flex; justify-content: space-between; margin-bottom: 10px; }
+.progress-head h4 { color: var(--primary); font-size: 1rem; }
+.progress-head span { color: var(--gold-dark); font-weight: 700; }
+.progress-bar {
+  height: 8px; background: var(--light-gray); border-radius: 50px; overflow: hidden;
+}
+.progress-fill {
+  height: 100%; background: var(--gradient-gold); border-radius: 50px;
+  transition: width 1s cubic-bezier(.4,0,.2,1);
+}
+
+/* ============ COURSE DETAIL ============ */
+.course-detail {
+  max-width: 1200px; margin: 0 auto; padding: 30px 5%;
+}
+.course-hero {
+  background: var(--gradient-blue); color: var(--white);
+  padding: 50px 40px; border-radius: 24px; margin-bottom: 30px;
+  display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px;
+  position: relative; overflow: hidden;
+}
+.course-hero::before {
+  content: ''; position: absolute; top: -50%; right: -20%;
+  width: 500px; height: 500px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(212,175,55,0.3), transparent);
+}
+.course-hero-content { position: relative; z-index: 2; }
+.course-hero h1 { font-size: 2.2rem; margin-bottom: 16px; }
+.course-hero .meta { display: flex; gap: 20px; margin: 16px 0; flex-wrap: wrap; }
+.course-hero .meta span { display: flex; align-items: center; gap: 6px; font-size: 0.9rem; }
+.course-hero-side {
+  background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.2); border-radius: 18px;
+  padding: 24px; position: relative; z-index: 2;
+}
+.course-hero-side .price {
+  font-size: 2.5rem; font-weight: 800; color: var(--gold); margin-bottom: 16px;
+}
+.course-lessons {
+  background: var(--white); padding: 30px; border-radius: 20px;
+  box-shadow: var(--shadow-sm);
+}
+.lesson-item {
+  padding: 16px; border-radius: 12px; margin-bottom: 10px;
+  background: var(--cream); display: flex; justify-content: space-between;
+  align-items: center; transition: all 0.3s; cursor: pointer;
+}
+.lesson-item:hover { background: var(--light-gray); transform: translateX(5px); }
+.lesson-item.completed { background: rgba(5,150,105,0.1); }
+.lesson-item .info { display: flex; align-items: center; gap: 14px; }
+.lesson-item .num {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--gradient-blue); color: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.9rem;
+}
+.lesson-item.completed .num { background: var(--gradient-gold); color: var(--primary); }
+.lesson-item h4 { color: var(--primary); font-size: 0.95rem; }
+.lesson-item p { color: var(--gray); font-size: 0.8rem; }
+
+/* ============ QUIZ ============ */
+.quiz-container {
+  background: var(--white); padding: 30px; border-radius: 20px;
+  box-shadow: var(--shadow-sm); margin-top: 20px;
+}
+.quiz-question { margin-bottom: 24px; }
+.quiz-question h3 { color: var(--primary); margin-bottom: 16px; }
+.quiz-option {
+  padding: 14px 18px; background: var(--cream); border-radius: 12px;
+  margin-bottom: 10px; cursor: pointer; transition: all 0.3s;
+  border: 2px solid transparent;
+}
+.quiz-option:hover { background: var(--light-gray); border-color: var(--gold); }
+.quiz-option.selected { background: rgba(212,175,55,0.15); border-color: var(--gold); }
+.quiz-option.correct { background: rgba(5,150,105,0.15); border-color: #059669; }
+.quiz-option.wrong { background: rgba(220,38,38,0.15); border-color: #dc2626; }
+.quiz-result {
+  padding: 24px; border-radius: 16px; text-align: center;
+  background: var(--gradient-blue); color: var(--white);
+  margin-top: 20px;
+}
+.quiz-result h3 { color: var(--gold); font-size: 1.8rem; margin-bottom: 10px; }
+
+/* ============ CERTIFICATE ============ */
+.certificate {
+  background: var(--white); border: 8px double var(--gold);
+  padding: 50px; text-align: center; border-radius: 20px;
+  background-image: radial-gradient(circle at 20% 20%, rgba(212,175,55,0.1), transparent 50%),
+                    radial-gradient(circle at 80% 80%, rgba(37,99,235,0.1), transparent 50%);
+  max-width: 800px; margin: 30px auto;
+}
+.certificate .seal {
+  width: 80px; height: 80px; background: var(--gradient-gold);
+  border-radius: 50%; margin: 0 auto 20px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem; color: var(--primary);
+}
+.certificate h2 { color: var(--primary); font-size: 2rem; margin-bottom: 10px; }
+.certificate .subtitle { color: var(--gold-dark); margin-bottom: 30px; }
+.certificate .name {
+  font-size: 2.2rem; color: var(--primary); font-weight: 800;
+  border-bottom: 2px solid var(--gold); display: inline-block;
+  padding: 0 40px 10px; margin: 20px 0;
+  font-family: Georgia, serif;
+}
+.certificate .course-name { color: var(--blue); font-size: 1.3rem; font-weight: 700; margin: 20px 0; }
+.certificate .date { color: var(--gray); margin-top: 30px; }
+
+/* ============ ADMIN ============ */
+.admin-table {
+  width: 100%; border-collapse: collapse; background: var(--white);
+  border-radius: 16px; overflow: hidden;
+}
+.admin-table th {
+  background: var(--gradient-blue); color: var(--white);
+  padding: 14px; text-align: left; font-weight: 600;
+}
+.admin-table td {
+  padding: 14px; border-bottom: 1px solid rgba(10,37,64,0.06);
+}
+.admin-table tr:hover { background: var(--cream); }
+.action-btn {
+  padding: 6px 12px; border-radius: 8px; font-size: 0.8rem;
+  margin-right: 5px; transition: all 0.3s;
+}
+.action-btn.edit { background: var(--blue); color: var(--white); }
+.action-btn.delete { background: #dc2626; color: var(--white); }
+.action-btn:hover { transform: scale(1.05); }
+
+/* ============ FOOTER ============ */
+footer {
+  background: var(--primary); color: var(--white); padding: 60px 5% 20px;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 40px;
+  max-width: 1300px; margin: 0 auto 40px;
+}
+.footer-col h4 {
+  color: var(--gold); margin-bottom: 20px; font-size: 1.1rem;
+}
+.footer-col p { color: rgba(255,255,255,0.7); margin-bottom: 14px; font-size: 0.9rem; }
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul li a {
+  color: rgba(255,255,255,0.7); transition: all 0.3s; font-size: 0.9rem;
+}
+.footer-col ul li a:hover { color: var(--gold); padding-left: 5px; }
+.newsletter-form { display: flex; gap: 8px; margin-top: 14px; }
+.newsletter-form input {
+  flex: 1; padding: 10px 14px; border-radius: 50px; border: none;
+  background: rgba(255,255,255,0.1); color: var(--white);
+}
+.newsletter-form input::placeholder { color: rgba(255,255,255,0.5); }
+.newsletter-form button {
+  padding: 10px 20px; background: var(--gradient-gold); color: var(--primary);
+  border-radius: 50px; font-weight: 600;
+}
+.footer-bottom {
+  text-align: center; padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.6); font-size: 0.85rem;
+}
+
+/* ============ TOAST ============ */
+.toast {
+  position: fixed; bottom: 30px; right: 30px; z-index: 3000;
+  background: var(--white); padding: 16px 24px; border-radius: 14px;
+  box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 12px;
+  transform: translateX(400px); transition: transform 0.4s;
+  border-left: 4px solid var(--gold);
+}
+.toast.show { transform: translateX(0); }
+.toast.success { border-left-color: #059669; }
+.toast.error { border-left-color: #dc2626; }
+.toast-icon {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--gradient-gold); color: var(--primary); font-weight: 700;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 1024px) {
+  .hero-visual { display: none; }
+  .course-hero { grid-template-columns: 1fr; }
+  .contact-wrap { grid-template-columns: 1fr; }
+  .dashboard-wrap { grid-template-columns: 1fr; }
+  .sidebar { position: static; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .nav-links {
+    position: fixed; top: 70px; left: 0; right: 0;
+    background: var(--white); flex-direction: column;
+    padding: 20px; gap: 16px; box-shadow: var(--shadow-md);
+    transform: translateY(-150%); transition: transform 0.4s;
+  }
+  .nav-links.open { transform: translateY(0); }
+  .menu-toggle { display: block; }
+  .nav-actions .btn-outline { display: none; }
+  .hero { padding: 40px 5%; }
+  .hero-stats { gap: 20px; }
+  .hero-stat h3 { font-size: 1.6rem; }
+  .section { padding: 60px 5%; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .certificate { padding: 30px 20px; }
+  .certificate .name { font-size: 1.5rem; padding: 0 20px 8px; }
+}
+@media (max-width: 480px) {
+  .hero-buttons { flex-direction: column; }
+  .hero-buttons .btn { width: 100%; justify-content: center; }
+  .modal-content { padding: 24px; }
+}
+
+/* ============ UTILITIES ============ */
+.hidden { display: none !important; }
+.text-center { text-align: center; }
+.mt-20 { margin-top: 20px; }
+.mb-20 { margin-bottom: 20px; }
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="loader-logo">Skill<span>Grow</span></div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="logo">
+    <div class="logo-icon">SG</div>
+    <div class="logo-text">Skill<span>Grow</span></div>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#" data-page="home" class="active">Home</a></li>
+    <li><a href="#" data-page="courses">Courses</a></li>
+    <li><a href="#" data-page="skills">Business Skills</a></li>
+    <li><a href="#" data-page="instructors">Instructors</a></li>
+    <li><a href="#" data-page="blog">Blog</a></li>
+    <li><a href="#" data-page="about">About</a></li>
+    <li><a href="#" data-page="contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn btn-outline" onclick="openModal('login')">Login</button>
+    <button class="btn btn-primary" onclick="openModal('register')">Sign Up</button>
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+  </div>
+</nav>
+
+<!-- ============ HOME PAGE ============ -->
+<div class="page active" id="page-home">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge"><span class="dot"></span> #1 Business Learning Platform in Pakistan</div>
+      <h1>Build Your Skills. <span class="gold">Grow Your Business.</span> Shape Your Future.</h1>
+      <p>Master essential business skills with expert-led courses designed for ambitious professionals and entrepreneurs. Join thousands of successful learners today.</p>
+      <div class="hero-buttons">
+        <button class="btn btn-primary" onclick="navigateTo('courses')">Explore Courses →</button>
+        <button class="btn btn-outline" style="background:transparent;color:var(--white);border-color:var(--white);" onclick="openModal('register')">Start Learning</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><h3 data-count="15000">0</h3><p>Active Students</p></div>
+        <div class="hero-stat"><h3 data-count="120">0</h3><p>Expert Courses</p></div>
+        <div class="hero-stat"><h3 data-count="98">0</h3><p>Success Rate %</p></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="floating-card c1">
+        <div class="icon">📊</div>
+        <h4>Business Strategy</h4>
+        <p>Learn from top CEOs</p>
+      </div>
+      <div class="floating-card c2">
+        <div class="icon">💼</div>
+        <h4>Leadership Skills</h4>
+        <p>Build winning teams</p>
+      </div>
+      <div class="floating-card c3">
+        <div class="icon">🚀</div>
+        <h4>Entrepreneurship</h4>
+        <p>Launch your startup</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED SKILLS -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-tag">Core Skills</span>
+      <h2>Essential <span>Business Skills</span> to Master</h2>
+      <p>Develop the competencies that top employers and successful entrepreneurs rely on every day.</p>
+    </div>
+    <div class="skills-grid" id="skillsGrid"></div>
+  </section>
+
+  <!-- FEATURED COURSES -->
+  <section class="section" style="background: var(--white);">
+    <div class="section-head">
+      <span class="section-tag">Popular Courses</span>
+      <h2>Trending <span>Business Courses</span></h2>
+      <p>Hand-picked courses loved by our students — start your journey with the best.</p>
+    </div>
+    <div class="courses-grid" id="featuredCourses"></div>
+    <div class="text-center mt-20">
+      <button class="btn btn-blue" onclick="navigateTo('courses')">View All Courses →</button>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-section">
+    <div class="stats-grid">
+      <div class="stat-item"><h3 data-count="15000">0</h3><p>Students Enrolled</p></div>
+      <div class="stat-item"><h3 data-count="120">0</h3><p>Expert Courses</p></div>
+      <div class="stat-item"><h3 data-count="45">0</h3><p>Certified Instructors</p></div>
+      <div class="stat-item"><h3 data-count="98">0</h3><p>Success Rate %</p></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section testimonials">
+    <div class="section-head">
+      <span class="section-tag">Success Stories</span>
+      <h2>What Our <span>Students Say</span></h2>
+      <p>Real stories from real learners who transformed their careers with SkillGrow.</p>
+    </div>
+    <div class="testimonial-grid" id="testimonials"></div>
+  </section>
+</div>
+
+<!-- ============ COURSES PAGE ============ -->
+<div class="page" id="page-courses">
+  <section class="section">
+    <div class="section-head">
+      <span class="section-tag">All Courses</span>
+      <h2>Browse Our <span>Course Library</span></h2>
+      <p>Find the perfect course to accelerate your business career.</p>
+    </div>
+    <div class="search-bar">
+      <input type="text" id="courseSearch" placeholder="Search courses, topics, instructors...">
+    </div>
+    <div class="courses-filter" id="coursesFilter">
+      <button class="filter-btn active" data-filter="all">All Courses</button>
+      <button class="filter-btn" data-filter="Communication">Communication</button>
+      <button class="filter-btn" data-filter="Leadership">Leadership</button>
+      <button class="filter-btn" data-filter="Entrepreneurship">Entrepreneurship</button>
+      <button class="filter-btn" data-filter="Marketing">Marketing</button>
+      <button class="filter-btn" data-filter="Finance">Finance</button>
+      <button class="filter-btn" data-filter="Productivity">Productivity</button>
+    </div>
+    <div class="courses-grid" id="allCourses"></div>
+  </section>
+</div>
+
+<!-- ============ SKILLS PAGE ============ -->
+<div class="page" id="page-skills">
+  <section class="section">
+    <div class="section-head">
+      <span class="section-tag">Business Skills</span>
+      <h2>Master the <span>Skills That Matter</span></h2>
+      <p>Comprehensive skill tracks designed to build your business acumen from the ground up.</p>
+    </div>
+    <div class="skills-grid" id="allSkills"></div>
+  </section>
+
+  <!-- RESOURCES -->
+  <section class="section" style="background:var(--white);">
+    <div class="section-head">
+      <span class="section-tag">Resources</span>
+      <h2>Free Business <span>Resources</span></h2>
+      <p>Templates, guides, and tools to jumpstart your business journey.</p>
+    </div>
+    <div class="blog-grid" id="resources"></div>
+  </section>
+</div>
+
+<!-- ============ INSTRUCTORS PAGE ============ -->
+<div class="page" id="page-instructors">
+  <section class="section">
+    <div class="section-head">
+      <span class="section-tag">Our Team</span>
+      <h2>Learn From <span>Industry Experts</span></h2>
+      <p>Our instructors are seasoned professionals with decades of real-world experience.</p>
+    </div>
+    <div class="instructors-grid" id="instructorsGrid"></div>
+  </section>
+</div>
+
+<!-- ============ BLOG PAGE ============ -->
+<div class="page" id="page-blog">
+  <section class="section">
+    <div class="section-head">
+      <span class="section-tag">Blog & Articles</span>
+      <h2>Business <span>Insights & Tips</span></h2>
+      <p>Stay ahead with the latest trends, strategies, and expert advice.</p>
+    </div>
+    <div class="blog-grid" id="blogGrid"></div>
+  </section>
+</div>
+
+<!-- ============ ABOUT PAGE ============ -->
+<div class="page" id="page-about">
+  <section class="section">
+    <div class="section-head">
+      <span class="section-tag">About Us</span>
+      <h2>Empowering <span>Future Leaders</span></h2>
+      <p>SkillGrow Business Academy is Pakistan's premier platform for business education, dedicated to transforming ambitious individuals into confident leaders and successful entrepreneurs.</p>
+    </div>
+    <div style="max-width:900px;margin:0 auto;background:var(--white);padding:40px;border-radius:20px;box-shadow:var(--shadow-sm);">
+      <h3 style="color:var(--primary);margin-bottom:16px;">Our Mission</h3>
+      <p style="color:var(--gray);margin-bottom:24px;">To democratize business education and make world-class learning accessible to every aspiring entrepreneur and professional in Pakistan and beyond.</p>
+      <h3 style="color:var(--primary);margin-bottom:16px;">Our Vision</h3>
+      <p style="color:var(--gray);margin-bottom:24px;">To become South Asia's most trusted business learning platform, nurturing one million successful business leaders by 2030.</p>
+      <h3 style="color:var(--primary);margin-bottom:16px;">Why Choose SkillGrow?</h3>
+      <ul style="color:var(--gray);padding-left:20px;line-height:2;">
+        <li>Expert-led courses from industry veterans</li>
+        <li>Interactive learning with real-world case studies</li>
+        <li>Recognized certificates upon completion</li>
+        <li>Flexible learning — study at your own pace</li>
+        <li>Affordable pricing in Pakistani Rupees (PKR)</li>
+        <li>Active community of 15,000+ learners</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<!-- ============ CONTACT PAGE ============ -->
+<div class="page" id="page-contact">
+  <section class="section">
+    <div class="section-head">
+      <span class="section-tag">Get In Touch</span>
+      <h2>We'd Love to <span>Hear From You</span></h2>
+      <p>Have questions? Our team is ready to help you on your learning journey.</p>
+    </div>
+    <div class="contact-wrap">
+      <div class="contact-info">
+        <h3>Contact Information</h3>
+        <p>Reach out through any channel — we respond within 24 hours.</p>
+        <div class="contact-item">
+          <div class="icon">📍</div>
+          <div><h4>Address</h4><p>Blue Area, Islamabad, Pakistan</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="icon">📞</div>
+          <div><h4>Phone</h4><p>+92 300 1234567</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="icon">✉️</div>
+          <div><h4>Email</h4><p>info@skillgrow.pk</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="icon">🕒</div>
+          <div><h4>Working Hours</h4><p>Mon - Sat: 9:00 AM - 8:00 PM</p></div>
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="submitContact(event)">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" required placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" required placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <input type="text" required placeholder="How can we help?">
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea required placeholder="Write your message..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Send Message →</button>
+      </form>
+    </div>
+  </section>
+</div>
+
+<!-- ============ STUDENT DASHBOARD ============ -->
+<div class="page" id="page-dashboard">
+  <div class="dashboard-wrap">
+    <aside class="sidebar">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="dashAvatar">S</div>
+        <h3 id="dashName">Student</h3>
+        <p id="dashEmail">student@email.com</p>
+      </div>
+      <ul class="sidebar-menu">
+        <li class="active" onclick="switchDashTab(this,'overview')">📊 Overview</li>
+        <li onclick="switchDashTab(this,'mycourses')">📚 My Courses</li>
+        <li onclick="switchDashTab(this,'certificates')">🏆 Certificates</li>
+        <li onclick="switchDashTab(this,'quizzes')">📝 Quizzes</li>
+        <li onclick="switchDashTab(this,'profile')">👤 Profile</li>
+        <li onclick="logout()" style="color:#dc2626;">🚪 Logout</li>
+      </ul>
+    </aside>
+    <main class="dashboard-main" id="dashboardMain">
+      <!-- Dynamic content -->
+    </main>
+  </div>
+</div>
+
+<!-- ============ ADMIN DASHBOARD ============ -->
+<div class="page" id="page-admin">
+  <div class="dashboard-wrap">
+    <aside class="sidebar">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" style="background:var(--gradient-blue);color:var(--gold);">A</div>
+        <h3>Admin Panel</h3>
+        <p>Administrator</p>
+      </div>
+      <ul class="sidebar-menu">
+        <li class="active" onclick="switchAdminTab(this,'overview')">📊 Overview</li>
+        <li onclick="switchAdminTab(this,'courses')">📚 Manage Courses</li>
+        <li onclick="switchAdminTab(this,'students')">👥 Students</li>
+        <li onclick="switchAdminTab(this,'instructors')">🎓 Instructors</li>
+        <li onclick="switchAdminTab(this,'enrollments')">💳 Enrollments</li>
+        <li onclick="logout()" style="color:#dc2626;">🚪 Logout</li>
+      </ul>
+    </aside>
+    <main class="dashboard-main" id="adminMain">
+      <!-- Dynamic content -->
+    </main>
+  </div>
+</div>
+
+<!-- ============ COURSE DETAIL PAGE ============ -->
+<div class="page" id="page-course-detail">
+  <div class="course-detail" id="courseDetailContent">
+    <!-- Dynamic -->
+  </div>
+</div>
+
+<!-- ============ MODAL (LOGIN/REGISTER) ============ -->
+<div class="modal" id="authModal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h2 id="modalTitle">Welcome Back</h2>
+    <p class="subtitle" id="modalSubtitle">Login to continue your learning journey</p>
+    <div class="modal-tabs">
+      <button class="modal-tab active" onclick="switchAuth('login')">Login</button>
+      <button class="modal-tab" onclick="switchAuth('register')">Register</button>
+    </div>
+    <form id="authForm" onsubmit="handleAuth(event)">
+      <div class="form-group" id="nameGroup" style="display:none;">
+        <label>Full Name</label>
+        <input type="text" id="authName" placeholder="Your full name">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="authEmail" required placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="authPassword" required placeholder="••••••••">
+      </div>
+      <div class="form-group" id="roleGroup" style="display:none;">
+        <label>Account Type</label>
+        <select id="authRole">
+          <option value="student">Student</option>
+          <option value="admin">Administrator</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;" id="authSubmit">Login</button>
+    </form>
+    <p style="text-align:center;margin-top:16px;color:var(--gray);font-size:0.85rem;">
+      Demo: admin@skillgrow.pk / admin123 (Admin)<br>
+      Or register a new student account
+    </p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="logo" style="color:var(--white);margin-bottom:16px;">
+        <div class="logo-icon">SG</div>
+        <div class="logo-text">Skill<span>Grow</span></div>
+      </div>
+      <p>Pakistan's leading business skills academy empowering the next generation of entrepreneurs and leaders.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#" onclick="navigateTo('home')">Home</a></li>
+        <li><a href="#" onclick="navigateTo('courses')">Courses</a></li>
+        <li><a href="#" onclick="navigateTo('about')">About Us</a></li>
+        <li><a href="#" onclick="navigateTo('contact')">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#" onclick="navigateTo('blog')">Blog</a></li>
+        <li><a href="#" onclick="navigateTo('skills')">Business Skills</a></li>
+        <li><a href="#" onclick="navigateTo('instructors')">Instructors</a></li>
+        <li><a href="#">Help Center</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Newsletter</h4>
+      <p>Get weekly business tips and course updates.</p>
+      <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+        <input type="email" placeholder="Your email" required>
+        <button type="submit">Join</button>
+      </form>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 SkillGrow Business Academy. All rights reserved. | Made with ❤️ in Pakistan
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <div class="toast-icon" id="toastIcon">✓</div>
+  <div>
+    <strong id="toastTitle">Success</strong>
+    <p id="toastMsg" style="font-size:0.85rem;color:var(--gray);margin:0;">Action completed</p>
+  </div>
+</div>
+
+<script>
+/* ============ DATA ============ */
+const SKILLS = [
+  { icon: '💬', title: 'Communication Skills', desc: 'Master public speaking, negotiation, and professional writing.' },
+  { icon: '👥', title: 'Leadership & Management', desc: 'Build and lead high-performing teams with confidence.' },
+  { icon: '⏰', title: 'Time Management', desc: 'Maximize productivity with proven time-blocking techniques.' },
+  { icon: '🚀', title: 'Entrepreneurship', desc: 'Launch and scale your own successful business venture.' },
+  { icon: '📈', title: 'Marketing & Sales', desc: 'Drive growth through digital marketing and sales mastery.' },
+  { icon: '💰', title: 'Financial Management', desc: 'Understand accounting, budgeting, and financial planning.' },
+  { icon: '📋', title: 'Business Planning', desc: 'Create winning business plans and strategic roadmaps.' },
+  { icon: '🧠', title: 'Problem Solving', desc: 'Develop analytical thinking and decisive problem-solving skills.' }
+];
+
+const INSTRUCTORS = [
+  { name: 'Ahmed Raza', role: 'Business Strategy Expert', bio: '15+ years leading Fortune 500 companies.', initial: 'AR', social: ['in','tw','fb'] },
+  { name: 'Fatima Khan', role: 'Marketing Director', bio: 'Digital marketing specialist with 12+ years experience.', initial: 'FK', social: ['in','tw'] },
+  { name: 'Hassan Ali', role: 'Finance & Investment', bio: 'CFA charterholder, ex-banker, investment advisor.', initial: 'HA', social: ['in','fb'] },
+  { name: 'Ayesha Siddiqui', role: 'Leadership Coach', bio: 'ICF certified coach, trained 500+ executives.', initial: 'AS', social: ['in','tw','fb'] },
+  { name: 'Usman Tariq', role: 'Entrepreneurship Mentor', bio: 'Founded 3 successful startups in Pakistan.', initial: 'UT', social: ['in','tw'] },
+  { name: 'Zara Malik', role: 'Communication Expert', bio: 'Public speaking trainer, TEDx speaker.', initial: 'ZM', social: ['in','fb'] }
+];
+
+const TESTIMONIALS = [
+  { name: 'Bilal Ahmed', role: 'Startup Founder', text: 'SkillGrow completely transformed my approach to business. The leadership course helped me scale my startup from 5 to 50 employees in one year!', initial: 'BA', rating: 5 },
+  { name: 'Sana Iqbal', role: 'Marketing Manager', text: 'The marketing and sales course was a game-changer. I implemented the strategies immediately and saw a 40% increase in conversions within 3 months.', initial: 'SI', rating: 5 },
+  { name: 'Omar Sheikh', role: 'Finance Professional', text: 'Excellent content and practical approach. The financial management course gave me the confidence to manage large portfolios. Highly recommended!', initial: 'OS', rating: 5 }
+];
+
+const BLOGS = [
+  { title: '10 Essential Skills Every Entrepreneur Needs in 2026', date: 'Dec 5, 2026', excerpt: 'Discover the must-have skills that separate successful entrepreneurs from the rest.', icon: '🚀' },
+  { title: 'How to Build a Winning Business Plan', date: 'Dec 2, 2026', excerpt: 'A step-by-step guide to creating a business plan that attracts investors.', icon: '📋' },
+  { title: 'Mastering Public Speaking for Business Leaders', date: 'Nov 28, 2026', excerpt: 'Overcome stage fright and deliver presentations that inspire action.', icon: '🎤' },
+  { title: 'Digital Marketing Trends Shaping 2026', date: 'Nov 25, 2026', excerpt: 'Stay ahead with the latest digital marketing strategies and tools.', icon: '📱' },
+  { title: 'Time Management Secrets of Top CEOs', date: 'Nov 20, 2026', excerpt: 'Learn how successful leaders manage their time for maximum productivity.', icon: '⏰' },
+  { title: 'Financial Planning for Small Businesses', date: 'Nov 15, 2026', excerpt: 'Essential financial strategies to keep your small business profitable.', icon: '💰' }
+];
+
+const RESOURCES = [
+  { title: 'Business Plan Template (Free)', date: 'Downloadable', excerpt: 'Professional business plan template ready for customization.', icon: '📄' },
+  { title: 'Time Management Toolkit', date: 'Interactive', excerpt: 'Pomodoro timer, task tracker, and productivity planner.', icon: '🛠️' },
+  { title: 'Startup Launch Guide', date: 'PDF Guide', excerpt: 'Complete guide to launching your first business in Pakistan.', icon: '🚀' },
+  { title: 'Financial Calculator Suite', date: 'Tool', excerpt: 'ROI, break-even, and loan calculators for business decisions.', icon: '🧮' },
+  { title: 'Leadership Assessment Test', date: 'Interactive', excerpt: 'Discover your leadership style and areas for growth.', icon: '📊' },
+  { title: 'Marketing Strategy Workbook', date: 'Downloadable', excerpt: 'Step-by-step workbook to build your marketing strategy.', icon: '📝' }
+];
+
+let COURSES = [
+  { id:1, title:'Communication Mastery', cat:'Communication', icon:'💬', img:'c1', desc:'Master professional communication, public speaking, and persuasive writing.', instructor:'Zara Malik', duration:'8 weeks', level:'Beginner', price:8500, oldPrice:12000, rating:4.9, students:2340, badge:'Bestseller', free:false, lessons:[
+    {title:'Introduction to Communication', duration:'15 min', video:true},
+    {title:'Public Speaking Fundamentals', duration:'25 min', video:true},
+    {title:'Business Writing Skills', duration:'20 min', video:true},
+    {title:'Active Listening Techniques', duration:'18 min', video:true},
+    {title:'Negotiation & Persuasion', duration:'30 min', video:true}
+  ]},
+  { id:2, title:'Leadership & Team Management', cat:'Leadership', icon:'👥', img:'c2', desc:'Build and lead high-performing teams with proven leadership strategies.', instructor:'Ayesha Siddiqui', duration:'10 weeks', level:'Intermediate', price:12500, oldPrice:18000, rating:4.8, students:1890, badge:'Popular', free:false, lessons:[
+    {title:'Leadership Styles Explained', duration:'20 min', video:true},
+    {title:'Building Team Culture', duration:'25 min', video:true},
+    {title:'Conflict Resolution', duration:'22 min', video:true},
+    {title:'Motivating Your Team', duration:'18 min', video:true},
+    {title:'Strategic Decision Making', duration:'28 min', video:true}
+  ]},
+  { id:3, title:'Time Management Pro', cat:'Productivity', icon:'⏰', img:'c3', desc:'Master productivity with proven time management techniques used by top CEOs.', instructor:'Ahmed Raza', duration:'4 weeks', level:'Beginner', price:0, oldPrice:5000, rating:4.9, students:5620, badge:'Free', free:true, lessons:[
+    {title:'The Productivity Mindset', duration:'12 min', video:true},
+    {title:'Pomodoro & Time Blocking', duration:'18 min', video:true},
+    {title:'Eliminating Distractions', duration:'15 min', video:true},
+    {title:'Weekly Planning System', duration:'20 min', video:true}
+  ]},
+  { id:4, title:'Entrepreneurship 101', cat:'Entrepreneurship', icon:'🚀', img:'c4', desc:'Launch your startup with confidence — from idea validation to scaling.', instructor:'Usman Tariq', duration:'12 weeks', level:'Beginner', price:15000, oldPrice:22000, rating:4.9, students:3120, badge:'Hot', free:false, lessons:[
+    {title:'Finding Your Business Idea', duration:'22 min', video:true},
+    {title:'Market Research Essentials', duration:'28 min', video:true},
+    {title:'Building Your MVP', duration:'30 min', video:true},
+    {title:'Funding & Investment', duration:'25 min', video:true},
+    {title:'Scaling Your Business', duration:'35 min', video:true}
+  ]},
+  { id:5, title:'Digital Marketing Mastery', cat:'Marketing', icon:'📈', img:'c5', desc:'Master SEO, social media, content marketing, and paid advertising.', instructor:'Fatima Khan', duration:'10 weeks', level:'Intermediate', price:13500, oldPrice:19000, rating:4.8, students:2780, badge:'Trending', free:false, lessons:[
+    {title:'Marketing Fundamentals', duration:'18 min', video:true},
+    {title:'SEO Strategies 2026', duration:'30 min', video:true},
+    {title:'Social Media Marketing', duration:'25 min', video:true},
+    {title:'Content Marketing', duration:'22 min', video:true},
+    {title:'Paid Ads Mastery', duration:'28 min', video:true}
+  ]},
+  { id:6, title:'Financial Management', cat:'Finance', icon:'💰', img:'c6', desc:'Master accounting, budgeting, financial analysis, and investment basics.', instructor:'Hassan Ali', duration:'8 weeks', level:'Intermediate', price:11000, oldPrice:16000, rating:4.7, students:1560, badge:'Recommended', free:false, lessons:[
+    {title:'Accounting Basics', duration:'20 min', video:true},
+    {title:'Budgeting & Forecasting', duration:'25 min', video:true},
+    {title:'Financial Statements', duration:'22 min', video:true},
+    {title:'Investment Fundamentals', duration:'28 min', video:true}
+  ]},
+  { id:7, title:'Business Planning & Strategy', cat:'Entrepreneurship', icon:'📋', img:'c7', desc:'Create winning business plans and strategic roadmaps for success.', instructor:'Ahmed Raza', duration:'6 weeks', level:'Intermediate', price:9500, oldPrice:14000, rating:4.8, students:1340, badge:'New', free:false, lessons:[
+    {title:'Business Plan Structure', duration:'20 min', video:true},
+    {title:'Market Analysis', duration:'25 min', video:true},
+    {title:'Financial Projections', duration:'22 min', video:true},
+    {title:'Strategic Planning', duration:'28 min', video:true}
+  ]},
+  { id:8, title:'Problem Solving & Decision Making', cat:'Leadership', icon:'🧠', img:'c8', desc:'Develop analytical thinking and make better business decisions.', instructor:'Ayesha Siddiqui', duration:'5 weeks', level:'Beginner', price:7500, oldPrice:11000, rating:4.9, students:1890, badge:'Top Rated', free:false, lessons:[
+    {title:'Analytical Thinking', duration:'18 min', video:true},
+    {title:'Root Cause Analysis', duration:'22 min', video:true},
+    {title:'Decision Frameworks', duration:'25 min', video:true},
+    {title:'Creative Problem Solving', duration:'20 min', video:true}
+  ]}
+];
+
+/* ============ STORAGE ============ */
+function getData(key, def) {
+  try { return JSON.parse(localStorage.getItem(key)) || def; } catch { return def; }
+}
+function setData(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+
+// Initialize data
+if (!getData('courses', null)) setData('courses', COURSES);
+else COURSES = getData('courses');
+
+let users = getData('users', [
+  { name:'Admin', email:'admin@skillgrow.pk', password:'admin123', role:'admin' }
+]);
+let currentUser = getData('currentUser', null);
+let enrollments = getData('enrollments', {}); // {email: [{courseId, progress, completed:[]}]}
+let contacts = getData('contacts', []);
+
+/* ============ LOADER ============ */
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('hidden'), 800);
+  renderSkills();
+  renderFeaturedCourses();
+  renderAllCourses();
+  renderTestimonials();
+  renderInstructors();
+  renderBlog();
+  renderResources();
+  animateCounters();
+  updateAuthUI();
+});
+
+/* ============ NAVIGATION ============ */
+function navigateTo(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.toggle('active', a.dataset.page === page);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.getElementById('navLinks').classList.remove('open');
+  if (page === 'dashboard') renderDashboard();
+  if (page === 'admin') renderAdmin();
+}
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    navigateTo(link.dataset.page);
+  });
+});
+
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+/* ============ NAVBAR SCROLL ============ */
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+/* ============ RENDER FUNCTIONS ============ */
+function renderSkills() {
+  const html = SKILLS.map(s => `
+    <div class="skill-card">
+      <div class="skill-icon">${s.icon}</div>
+      <h3>${s.title}</h3>
+      <p>${s.desc}</p>
+    </div>
+  `).join('');
+  document.getElementById('skillsGrid').innerHTML = html;
+  document.getElementById('allSkills').innerHTML = html;
+}
+
+function renderFeaturedCourses() {
+  const featured = COURSES.slice(0, 6);
+  document.getElementById('featuredCourses').innerHTML = featured.map(courseCard).join('');
+}
+
+function renderAllCourses(filter = 'all', search = '') {
+  let filtered = COURSES;
+  if (filter !== 'all') filtered = filtered.filter(c => c.cat === filter);
+  if (search) {
+    const s = search.toLowerCase();
+    filtered = filtered.filter(c =>
+      c.title.toLowerCase().includes(s) ||
+      c.desc.toLowerCase().includes(s) ||
+      c.instructor.toLowerCase().includes(s) ||
+      c.cat.toLowerCase().includes(s)
+    );
+  }
+  const html = filtered.length ? filtered.map(courseCard).join('') :
+    '<p style="text-align:center;grid-column:1/-1;color:var(--gray);padding:40px;">No courses found.</p>';
+  document.getElementById('allCourses').innerHTML = html;
+}
+
+function courseCard(c) {
+  return `
+    <div class="course-card" onclick="openCourse(${c.id})">
+      <div class="course-img ${c.img}">
+        <span class="course-badge ${c.free?'free':''}">${c.badge}</span>
+        <span style="font-size:4rem;">${c.icon}</span>
+      </div>
+      <div class="course-body">
+        <div class="course-cat">${c.cat}</div>
+        <h3>${c.title}</h3>
+        <p>${c.desc}</p>
+        <div class="course-price ${c.free?'free-price':''}">
+          ${c.free ? '<span class="old">PKR '+c.oldPrice.toLocaleString()+'</span> FREE' : 'PKR '+c.price.toLocaleString()}
+        </div>
+        <div class="course-meta">
+          <span>👤 ${c.instructor}</span>
+          <span class="rating">⭐ ${c.rating}</span>
+        </div>
+        <div class="course-meta" style="border:none;padding-top:8px;">
+          <span>⏱️ ${c.duration}</span>
+          <span>📊 ${c.level}</span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderTestimonials() {
+  document.getElementById('testimonials').innerHTML = TESTIMONIALS.map(t => `
+    <div class="testimonial-card">
+      <div class="stars">${'★'.repeat(t.rating)}</div>
+      <p class="testimonial-text">${t.text}</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">${t.initial}</div>
+        <div class="author-info">
+          <h4>${t.name}</h4>
+          <p>${t.role}</p>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderInstructors() {
+  document.getElementById('instructorsGrid').innerHTML = INSTRUCTORS.map(i => `
+    <div class="instructor-card">
+      <div class="instructor-img">${i.initial}</div>
+      <div class="instructor-info">
+        <h3>${i.name}</h3>
+        <p class="role">${i.role}</p>
+        <p>${i.bio}</p>
+        <div class="instructor-social">
+          ${i.social.map(s => `<a href="#">${s==='in'?'in':s==='tw'?'𝕏':'f'}</a>`).join('')}
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderBlog() {
+  document.getElementById('blogGrid').innerHTML = BLOGS.map(b => `
+    <div class="blog-card" onclick="showToast('Blog','Opening article...','success')">
+      <div class="blog-img">${b.icon}</div>
+      <div class="blog-body">
+        <div class="blog-date">${b.date}</div>
+        <h3>${b.title}</h3>
+        <p>${b.excerpt}</p>
+        <span class="read-more">Read More →</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderResources() {
+  document.getElementById('resources').innerHTML = RESOURCES.map(r => `
+    <div class="blog-card" onclick="showToast('Download','Resource downloading...','success')">
+      <div class="blog-img">${r.icon}</div>
+      <div class="blog-body">
+        <div class="blog-date">${r.date}</div>
+        <h3>${r.title}</h3>
+        <p>${r.excerpt}</p>
+        <span class="read-more">Access Now →</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ============ COUNTER ANIMATION ============ */
+function animateCounters() {
+  const counters = document.querySelectorAll('[data-count]');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = +el.dataset.count;
+        let current = 0;
+        const step = target / 60;
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) { current = target; clearInterval(timer); }
+          el.textContent = Math.floor(current).toLocaleString() + (target === 98 ? '%' : '+');
+        }, 25);
+        observer.unobserve(el);
+      }
+    });
+  });
+  counters.forEach(c => observer.observe(c));
+}
+
+/* ============ FILTERS & SEARCH ============ */
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderAllCourses(btn.dataset.filter, document.getElementById('courseSearch').value);
+  });
+});
+document.getElementById('courseSearch').addEventListener('input', e => {
+  const active = document.querySelector('.filter-btn.active').dataset.filter;
+  renderAllCourses(active, e.target.value);
+});
+
+/* ============ COURSE DETAIL ============ */
+function openCourse(id) {
+  const c = COURSES.find(x => x.id === id);
+  if (!c) return;
+  const enrolled = currentUser && enrollments[currentUser.email]?.find(e => e.courseId === id);
+  const progress = enrolled ? Math.round((enrolled.completed.length / c.lessons.length) * 100) : 0;
+  
+  document.getElementById('courseDetailContent').innerHTML = `
+    <div class="course-hero">
+      <div class="course-hero-content">
+        <div class="course-cat" style="color:var(--gold-light);">${c.cat}</div>
+        <h1>${c.title}</h1>
+        <p style="color:rgba(255,255,255,0.85);margin:16px 0;">${c.desc}</p>
+        <div class="meta">
+          <span>👤 ${c.instructor}</span>
+          <span>⏱️ ${c.duration}</span>
+          <span>📊 ${c.level}</span>
+          <span>⭐ ${c.rating} (${c.students} students)</span>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;">
+          ${enrolled ? `
+            <button class="btn btn-primary" onclick="generateCertificate(${c.id})">🏆 Get Certificate</button>
+            <button class="btn btn-outline" style="color:var(--white);border-color:var(--white);" onclick="startQuiz(${c.id})">📝 Take Quiz</button>
+          ` : `
+            <button class="btn btn-primary" onclick="enrollCourse(${c.id})">Enroll Now →</button>
+          `}
+        </div>
+      </div>
+      <div class="course-hero-side">
+        <div class="price">${c.free ? 'FREE' : 'PKR '+c.price.toLocaleString()}</div>
+        ${c.oldPrice ? `<p style="text-decoration:line-through;color:rgba(255,255,255,0.6);">PKR ${c.oldPrice.toLocaleString()}</p>` : ''}
+        <ul style="list-style:none;margin:20px 0;">
+          <li style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.1);">📹 ${c.lessons.length} Video Lessons</li>
+          <li style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.1);">📄 Downloadable Notes</li>
+          <li style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.1);">📝 Interactive Quizzes</li>
+          <li style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.1);">🏆 Completion Certificate</li>
+          <li style="padding:8px 0;">♾️ Lifetime Access</li>
+        </ul>
+        ${enrolled ? `<div style="margin-top:16px;"><p style="color:var(--gold-light);font-size:0.9rem;">Your Progress</p><div class="progress-bar" style="background:rgba(255,255,255,0.2);"><div class="progress-fill" style="width:${progress}%;"></div></div><p style="color:var(--white);margin-top:8px;font-weight:700;">${progress}% Complete</p></div>` : ''}
+      </div>
+    </div>
+
+    <div class="course-lessons">
+      <h2 style="color:var(--primary);margin-bottom:20px;">📚 Course Curriculum</h2>
+      ${c.lessons.map((l, i) => {
+        const completed = enrolled?.completed.includes(i);
+        return `
+          <div class="lesson-item ${completed?'completed':''}" onclick="${enrolled ? `toggleLesson(${c.id},${i})` : `showToast('Locked','Please enroll to access lessons','error')`}">
+            <div class="info">
+              <div class="num">${completed?'✓':(i+1)}</div>
+              <div>
+                <h4>${l.title}</h4>
+                <p>📹 Video • ${l.duration}</p>
+              </div>
+            </div>
+            <span style="color:${completed?'#059669':'var(--gray)'};font-size:0.85rem;">${completed?'Completed':(enrolled?'Start':'🔒 Locked')}</span>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+  navigateTo('course-detail');
+}
+
+function enrollCourse(id) {
+  if (!currentUser) {
+    showToast('Login Required', 'Please login to enroll in courses', 'error');
+    openModal('login');
+    return;
+  }
+  if (!enrollments[currentUser.email]) enrollments[currentUser.email] = [];
+  if (!enrollments[currentUser.email].find(e => e.courseId === id)) {
+    enrollments[currentUser.email].push({ courseId: id, progress: 0, completed: [] });
+    setData('enrollments', enrollments);
+    showToast('Enrolled!', 'You have successfully enrolled in the course', 'success');
+    openCourse(id);
+  } else {
+    showToast('Already Enrolled', 'You are already enrolled in this course', 'error');
+  }
+}
+
+function toggleLesson(courseId, lessonIdx) {
+  const userEnroll = enrollments[currentUser.email].find(e => e.courseId === courseId);
+  if (!userEnroll) return;
+  const idx = userEnroll.completed.indexOf(lessonIdx);
+  if (idx > -1) userEnroll.completed.splice(idx, 1);
+  else userEnroll.completed.push(lessonIdx);
+  const course = COURSES.find(c => c.id === courseId);
+  userEnroll.progress = Math.round((userEnroll.completed.length / course.lessons.length) * 100);
+  setData('enrollments', enrollments);
+  openCourse(courseId);
+  showToast('Progress Updated', 'Your lesson progress has been saved', 'success');
+}
+
+/* ============ QUIZ ============ */
+function startQuiz(courseId) {
+  const c = COURSES.find(x => x.id === courseId);
+  const questions = [
+    { q: `What is the main focus of "${c.title}"?`, options: ['Theory only', 'Practical business skills', 'Academic research', 'Entertainment'], correct: 1 },
+    { q: `Who is the instructor of this course?`, options: ['Ahmed Raza', c.instructor, 'Fatima Khan', 'Usman Tariq'], correct: 1 },
+    { q: `What level is this course?`, options: ['Expert', c.level, 'Master', 'PhD'], correct: 1 },
+    { q: `How many lessons are in this course?`, options: [c.lessons.length.toString(), '100', '2', '50'], correct: 0 }
+  ];
+  
+  document.getElementById('courseDetailContent').innerHTML = `
+    <div style="max-width:800px;margin:0 auto;">
+      <h1 style="color:var(--primary);margin-bottom:10px;">📝 Quiz: ${c.title}</h1>
+      <p style="color:var(--gray);margin-bottom:30px;">Test your knowledge and earn bonus points!</p>
+      <div class="quiz-container" id="quizBox">
+        ${questions.map((q, i) => `
+          <div class="quiz-question" data-correct="${q.correct}">
+            <h3>Q${i+1}. ${q.q}</h3>
+            ${q.options.map((o, j) => `<div class="quiz-option" onclick="selectOption(this,${j})">${o}</div>`).join('')}
+          </div>
+        `).join('')}
+        <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="submitQuiz()">Submit Quiz</button>
+      </div>
+    </div>
+  `;
+  navigateTo('course-detail');
+}
+
+function selectOption(el, idx) {
+  const parent = el.parentElement;
+  parent.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  parent.dataset.selected = idx;
+}
+
+function submitQuiz() {
+  const questions = document.querySelectorAll('.quiz-question');
+  let correct = 0;
+  questions.forEach(q => {
+    const selected = +q.dataset.selected;
+    const correctAns = +q.dataset.correct;
+    q.querySelectorAll('.quiz-option').forEach((o, i) => {
+      if (i === correctAns) o.classList.add('correct');
+      else if (i === selected) o.classList.add('wrong');
+      o.style.pointerEvents = 'none';
+    });
+    if (selected === correctAns) correct++;
+  });
+  const total = questions.length;
+  const percent = Math.round((correct/total)*100);
+  const result = document.createElement('div');
+  result.className = 'quiz-result';
+  result.innerHTML = `
+    <h3>${percent >= 75 ? '🎉 Excellent!' : percent >= 50 ? '👍 Good Job!' : '📚 Keep Learning!'}</h3>
+    <p>You scored ${correct} out of ${total} (${percent}%)</p>
+    <button class="btn btn-primary" style="margin-top:16px;" onclick="navigateTo('dashboard')">Back to Dashboard</button>
+  `;
+  document.getElementById('quizBox').appendChild(result);
+}
+
+/* ============ CERTIFICATE ============ */
+function generateCertificate(courseId) {
+  const c = COURSES.find(x => x.id === courseId);
+  const enrolled = enrollments[currentUser.email]?.find(e => e.courseId === courseId);
+  if (!enrolled || enrolled.progress < 100) {
+    showToast('Not Complete', 'Complete all lessons to get certificate', 'error');
+    return;
+  }
+  const today = new Date().toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+  document.getElementById('courseDetailContent').innerHTML = `
+    <div class="certificate">
+      <div class="seal">🏆</div>
+      <h2>Certificate of Completion</h2>
+      <p class="subtitle">This is to certify that</p>
+      <div class="name">${currentUser.name}</div>
+      <p style="color:var(--gray);">has successfully completed the course</p>
+      <p class="course-name">"${c.title}"</p>
+      <p style="color:var(--gray);">instructed by <strong style="color:var(--primary);">${c.instructor}</strong></p>
+      <div style="display:flex;justify-content:space-around;margin-top:40px;flex-wrap:wrap;gap:20px;">
+        <div><p style="border-top:1px solid var(--gold);padding-top:8px;color:var(--gray);font-size:0.85rem;">Date</p><strong>${today}</strong></div>
+        <div><p style="border-top:1px solid var(--gold);padding-top:8px;color:var(--gray);font-size:0.85rem;">Certificate ID</p><strong>SG-${Date.now().toString().slice(-8)}</strong></div>
+        <div><p style="border-top:1px solid var(--gold);padding-top:8px;color:var(--gray);font-size:0.85rem;">Instructor</p><strong>${c.instructor}</strong></div>
+      </div>
+      <button class="btn btn-primary mt-20" onclick="window.print()">🖨️ Print Certificate</button>
+    </div>
+  `;
+  navigateTo('course-detail');
+}
+
+/* ============ AUTH ============ */
+function openModal(type) {
+  document.getElementById('authModal').classList.add('active');
+  switchAuth(type);
+}
+function closeModal() {
+  document.getElementById('authModal').classList.remove('active');
+}
+function switchAuth(type) {
+  const isLogin = type === 'login';
+  document.querySelectorAll('.modal-tab').forEach((t, i) => t.classList.toggle('active', (i===0) === isLogin));
+  document.getElementById('modalTitle').textContent = isLogin ? 'Welcome Back' : 'Create Account';
+  document.getElementById('modalSubtitle').textContent = isLogin ? 'Login to continue your learning journey' : 'Join SkillGrow and start learning today';
+  document.getElementById('authSubmit').textContent = isLogin ? 'Login' : 'Create Account';
+  document.getElementById('nameGroup').style.display = isLogin ? 'none' : 'block';
+  document.getElementById('roleGroup').style.display = isLogin ? 'none' : 'block';
+  document.getElementById('authForm').dataset.type = type;
+}
+
+function handleAuth(e) {
+  e.preventDefault();
+  const type = e.target.dataset.type;
+  const email = document.getElementById('authEmail').value.trim();
+  const password = document.getElementById('authPassword').value;
+  const name = document.getElementById('authName').value.trim();
+  const role = document.getElementById('authRole').value;
+
+  if (type === 'login') {
+    const user = users.find(u => u.email === email && u.password === password);
+    if (user) {
+      currentUser = user;
+      setData('currentUser', user);
+      closeModal();
+      updateAuthUI();
+      showToast('Welcome!', `Logged in as ${user.name}`, 'success');
+      if (user.role === 'admin') navigateTo('admin');
+      else navigateTo('dashboard');
+    } else {
+      showToast('Error', 'Invalid email or password', 'error');
+    }
+  } else {
+    if (users.find(u => u.email === email)) {
+      showToast('Error', 'Email already registered', 'error');
+      return;
+    }
+    const newUser = { name, email, password, role };
+    users.push(newUser);
+    setData('users', users);
+    currentUser = newUser;
+    setData('currentUser', newUser);
+    closeModal();
+    updateAuthUI();
+    showToast('Account Created!', 'Welcome to SkillGrow', 'success');
+    if (role === 'admin') navigateTo('admin');
+    else navigateTo('dashboard');
+  }
+  e.target.reset();
+}
+
+function logout() {
+  currentUser = null;
+  localStorage.removeItem('currentUser');
+  updateAuthUI();
+  navigateTo('home');
+  showToast('Logged Out', 'See you soon!', 'success');
+}
+
+function updateAuthUI() {
+  const actions = document.querySelector('.nav-actions');
+  if (currentUser) {
+    const dashBtn = currentUser.role === 'admin'
+      ? `<button class="btn btn-blue" onclick="navigateTo('admin')">Admin Panel</button>`
+      : `<button class="btn btn-blue" onclick="navigateTo('dashboard')">Dashboard</button>`;
+    actions.innerHTML = `
+      ${dashBtn}
+      <button class="btn btn-outline" onclick="logout()">Logout</button>
+      <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    `;
+  } else {
+    actions.innerHTML = `
+      <button class="btn btn-outline" onclick="openModal('login')">Login</button>
+      <button class="btn btn-primary" onclick="openModal('register')">Sign Up</button>
+      <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    `;
+  }
+}
+
+/* ============ STUDENT DASHBOARD ============ */
+function renderDashboard() {
+  if (!currentUser) { openModal('login'); return; }
+  document.getElementById('dashAvatar').textContent = currentUser.name.charAt(0).toUpperCase();
+  document.getElementById('dashName').textContent = currentUser.name;
+  document.getElementById('dashEmail').textContent = currentUser.email;
+  switchDashTab(document.querySelector('#page-dashboard .sidebar-menu li'), 'overview');
+}
+
+function switchDashTab(el, tab) {
+  document.querySelectorAll('#page-dashboard .sidebar-menu li').forEach(li => li.classList.remove('active'));
+  el.classList.add('active');
+  const main = document.getElementById('dashboardMain');
+  const myEnrollments = enrollments[currentUser.email] || [];
+  
+  if (tab === 'overview') {
+    const totalCourses = myEnrollments.length;
+    const completed = myEnrollments.filter(e => {
+      const c = COURSES.find(x => x.id === e.courseId);
+      return c && e.completed.length === c.lessons.length;
+    }).length;
+    const avgProgress = totalCourses ? Math.round(myEnrollments.reduce((s,e)=>s+e.progress,0)/totalCourses) : 0;
+    
+    main.innerHTML = `
+      <div class="dash-header"><h2>Welcome, ${currentUser.name} 👋</h2></div>
+      <div class="stat-cards">
+        <div class="stat-card blue"><div class="icon">📚</div><h4>Enrolled Courses</h4><div class="num">${totalCourses}</div></div>
+        <div class="stat-card gold"><div class="icon">🏆</div><h4>Completed</h4><div class="num">${completed}</div></div>
+        <div class="stat-card purple"><div class="icon">📊</div><h4>Avg. Progress</h4><div class="num">${avgProgress}%</div></div>
+        <div class="stat-card green"><div class="icon">⏱️</div><h4>Learning Hours</h4><div class="num">${totalCourses * 4}</div></div>
+      </div>
+      <h3 style="color:var(--primary);margin:30px 0 16px;">Continue Learning</h3>
+      <div class="progress-list">
+        ${myEnrollments.length ? myEnrollments.map(e => {
+          const c = COURSES.find(x => x.id === e.courseId);
+          if (!c) return '';
+          return `
+            <div class="progress-item" onclick="openCourse(${c.id})" style="cursor:pointer;">
+              <div class="progress-head">
+                <h4>${c.icon} ${c.title}</h4>
+                <span>${e.progress}%</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width:${e.progress}%;"></div></div>
+            </div>
+          `;
+        }).join('') : '<p style="color:var(--gray);text-align:center;padding:30px;">No courses yet. <a href="#" onclick="navigateTo(\'courses\')" style="color:var(--blue);">Browse courses</a></p>'}
+      </div>
+    `;
+  } else if (tab === 'mycourses') {
+    main.innerHTML = `
+      <div class="dash-header"><h2>My Courses</h2></div>
+      <div class="courses-grid">
+        ${myEnrollments.length ? myEnrollments.map(e => {
+          const c = COURSES.find(x => x.id === e.courseId);
+          return c ? courseCard(c) : '';
+        }).join('') : '<p style="color:var(--gray);grid-column:1/-1;text-align:center;padding:40px;">No courses enrolled yet.</p>'}
+      </div>
+    `;
+  } else if (tab === 'certificates') {
+    const certs = myEnrollments.filter(e => {
+      const c = COURSES.find(x => x.id === e.courseId);
+      return c && e.completed.length === c.lessons.length;
+    });
+    main.innerHTML = `
+      <div class="dash-header"><h2>My Certificates</h2></div>
+      ${certs.length ? certs.map(e => {
+        const c = COURSES.find(x => x.id === e.courseId);
+        return `
+          <div class="progress-item" style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <h4>🏆 ${c.title}</h4>
+              <p style="color:var(--gray);font-size:0.85rem;">Instructor: ${c.instructor}</p>
+            </div>
+            <button class="btn btn-primary" onclick="generateCertificate(${c.id})">View Certificate</button>
+          </div>
+        `;
+      }).join('') : '<p style="color:var(--gray);text-align:center;padding:40px;">Complete courses to earn certificates.</p>'}
+    `;
+  } else if (tab === 'quizzes') {
+    main.innerHTML = `
+      <div class="dash-header"><h2>Quizzes & Assignments</h2></div>
+      ${myEnrollments.length ? myEnrollments.map(e => {
+        const c = COURSES.find(x => x.id === e.courseId);
+        return c ? `
+          <div class="progress-item" style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <h4>📝 ${c.title}</h4>
+              <p style="color:var(--gray);font-size:0.85rem;">Test your knowledge</p>
+            </div>
+            <button class="btn btn-blue" onclick="startQuiz(${c.id})">Start Quiz</button>
+          </div>
+        ` : '';
+      }).join('') : '<p style="color:var(--gray);text-align:center;padding:40px;">Enroll in courses to access quizzes.</p>'}
+    `;
+  } else if (tab === 'profile') {
+    main.innerHTML = `
+      <div class="dash-header"><h2>My Profile</h2></div>
+      <form onsubmit="updateProfile(event)">
+        <div class="form-group"><label>Full Name</label><input type="text" id="profileName" value="${currentUser.name}" required></div>
+        <div class="form-group"><label>Email</label><input type="email" value="${currentUser.email}" disabled></div>
+        <div class="form-group"><label>Account Type</label><input type="text" value="${currentUser.role}" disabled></div>
+        <button type="submit" class="btn btn-primary">Update Profile</button>
+      </form>
+    `;
+  }
+}
+
+function updateProfile(e) {
+  e.preventDefault();
+  const newName = document.getElementById('profileName').value;
+  currentUser.name = newName;
+  const idx = users.findIndex(u => u.email === currentUser.email);
+  if (idx > -1) users[idx].name = newName;
+  setData('users', users);
+  setData('currentUser', currentUser);
+  renderDashboard();
+  showToast('Updated', 'Profile updated successfully', 'success');
+}
+
+/* ============ ADMIN DASHBOARD ============ */
+function renderAdmin() {
+  if (!currentUser || currentUser.role !== 'admin') {
+    showToast('Access Denied', 'Admin access required', 'error');
+    navigateTo('home');
+    return;
+  }
+  switchAdminTab(document.querySelector('#page-admin .sidebar-menu li'), 'overview');
+}
+
+function switchAdminTab(el, tab) {
+  document.querySelectorAll('#page-admin .sidebar-menu li').forEach(li => li.classList.remove('active'));
+  el.classList.add('active');
+  const main = document.getElementById('adminMain');
+  const totalStudents = users.filter(u => u.role === 'student').length;
+  const totalEnrollments = Object.values(enrollments).reduce((s,arr) => s + arr.length, 0);
+  const totalRevenue = Object.values(enrollments).flat().reduce((s,e) => {
+    const c = COURSES.find(x => x.id === e.courseId);
+    return s + (c ? c.price : 0);
+  }, 0);
+  
+  if (tab === 'overview') {
+    main.innerHTML = `
+      <div class="dash-header"><h2>Admin Overview</h2><button class="btn btn-primary" onclick="openAddCourseModal()">+ Add Course</button></div>
+      <div class="stat-cards">
+        <div class="stat-card blue"><div class="icon">📚</div><h4>Total Courses</h4><div class="num">${COURSES.length}</div></div>
+        <div class="stat-card gold"><div class="icon">👥</div><h4>Students</h4><div class="num">${totalStudents}</div></div>
+        <div class="stat-card purple"><div class="icon">💳</div><h4>Enrollments</h4><div class="num">${totalEnrollments}</div></div>
+        <div class="stat-card green"><div class="icon">💰</div><h4>Revenue (PKR)</h4><div class="num">${totalRevenue.toLocaleString()}</div></div>
+      </div>
+      <h3 style="color:var(--primary);margin:30px 0 16px;">Recent Enrollments</h3>
+      <div class="progress-list">
+        ${Object.entries(enrollments).slice(0,5).map(([email, arr]) => arr.map(e => {
+          const c = COURSES.find(x => x.id === e.courseId);
+          return c ? `
+            <div class="progress-item">
+              <div class="progress-head">
+                <h4>${email}</h4>
+                <span>${c.title}</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width:${e.progress}%;"></div></div>
+            </div>
+          ` : '';
+        }).join('')).join('') || '<p style="color:var(--gray);text-align:center;padding:30px;">No enrollments yet.</p>'}
+      </div>
+    `;
+  } else if (tab === 'courses') {
+    main.innerHTML = `
+      <div class="dash-header"><h2>Manage Courses</h2><button class="btn btn-primary" onclick="openAddCourseModal()">+ Add Course</button></div>
+      <div style="overflow-x:auto;">
+        <table class="admin-table">
+          <thead><tr><th>Course</th><th>Category</th><th>Instructor</th><th>Price (PKR)</th><th>Students</th><th>Actions</th></tr></thead>
+          <tbody>
+            ${COURSES.map(c => `
+              <tr>
+                <td><strong>${c.icon} ${c.title}</strong></td>
+                <td>${c.cat}</td>
+                <td>${c.instructor}</td>
+                <td>${c.free ? 'FREE' : c.price.toLocaleString()}</td>
+                <td>${c.students}</td>
+                <td>
+                  <button class="action-btn edit" onclick="editCourse(${c.id})">Edit</button>
+                  <button class="action-btn delete" onclick="deleteCourse(${c.id})">Delete</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  } else if (tab === 'students') {
+    main.innerHTML = `
+      <div class="dash-header"><h2>Manage Students</h2></div>
+      <div style="overflow-x:auto;">
+        <table class="admin-table">
+          <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Courses</th><th>Actions</th></tr></thead>
+          <tbody>
+            ${users.map(u => `
+              <tr>
+                <td><strong>${u.name}</strong></td>
+                <td>${u.email}</td>
+                <td>${u.role}</td>
+                <td>${(enrollments[u.email]||[]).length}</td>
+                <td>${u.role !== 'admin' ? `<button class="action-btn delete" onclick="deleteStudent('${u.email}')">Remove</button>` : '-'}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  } else if (tab === 'instructors') {
+    main.innerHTML = `
+      <div class="dash-header"><h2>Manage Instructors</h2></div>
+      <div class="instructors-grid">
+        ${INSTRUCTORS.map(i => `
+          <div class="instructor-card">
+            <div class="instructor-img">${i.initial}</div>
+            <div class="instructor-info">
+              <h3>${i.name}</h3>
+              <p class="role">${i.role}</p>
+              <p>${i.bio}</p>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  } else if (tab === 'enrollments') {
+    const all = [];
+    Object.entries(enrollments).forEach(([email, arr]) => {
+      arr.forEach(e => {
+        const c = COURSES.find(x => x.id === e.courseId);
+        if (c) all.push({ email, course: c.title, progress: e.progress, price: c.price });
+      });
+    });
+    main.innerHTML = `
+      <div class="dash-header"><h2>All Enrollments</h2></div>
+      <div style="overflow-x:auto;">
+        <table class="admin-table">
+          <thead><tr><th>Student</th><th>Course</th><th>Progress</th><th>Price (PKR)</th></tr></thead>
+          <tbody>
+            ${all.length ? all.map(e => `
+              <tr>
+                <td>${e.email}</td>
+                <td>${e.course}</td>
+                <td><div class="progress-bar" style="width:120px;"><div class="progress-fill" style="width:${e.progress}%;"></div></div> ${e.progress}%</td>
+                <td>${e.price.toLocaleString()}</td>
+              </tr>
+            `).join('') : '<tr><td colspan="4" style="text-align:center;padding:30px;">No enrollments yet.</td></tr>'}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+}
+
+function openAddCourseModal() {
+  const title = prompt('Course Title:');
+  if (!title) return;
+  const cat = prompt('Category (Communication/Leadership/Entrepreneurship/Marketing/Finance/Productivity):') || 'Communication';
+  const price = +prompt('Price (PKR, 0 for free):') || 0;
+  const instructor = prompt('Instructor Name:') || 'Ahmed Raza';
+  const newCourse = {
+    id: Date.now(),
+    title, cat, icon: '📘', img: 'c' + (Math.floor(Math.random()*8)+1),
+    desc: 'New course added by admin.', instructor,
+    duration: '6 weeks', level: 'Beginner',
+    price, oldPrice: price ? price * 1.4 : 0,
+    rating: 4.5, students: 0, badge: price === 0 ? 'Free' : 'New',
+    free: price === 0,
+    lessons: [{title:'Introduction', duration:'15 min', video:true}]
+  };
+  COURSES.push(newCourse);
+  setData('courses', COURSES);
+  renderAllCourses();
+  renderFeaturedCourses();
+  showToast('Added', 'Course added successfully', 'success');
+  renderAdmin();
+}
+
+function editCourse(id) {
+  const c = COURSES.find(x => x.id === id);
+  const newTitle = prompt('Course Title:', c.title);
+  if (newTitle) c.title = newTitle;
+  const newPrice = prompt('Price (PKR):', c.price);
+  if (newPrice !== null) { c.price = +newPrice; c.free = +newPrice === 0; }
+  setData('courses', COURSES);
+  renderAllCourses();
+  renderFeaturedCourses();
+  showToast('Updated', 'Course updated', 'success');
+  renderAdmin();
+}
+
+function deleteCourse(id) {
+  if (!confirm('Delete this course?')) return;
+  COURSES = COURSES.filter(c => c.id !== id);
+  setData('courses', COURSES);
+  renderAllCourses();
+  renderFeaturedCourses();
+  showToast('Deleted', 'Course removed', 'success');
+  renderAdmin();
+}
+
+function deleteStudent(email) {
+  if (!confirm('Remove this student?')) return;
+  users = users.filter(u => u.email !== email);
+  delete enrollments[email];
+  setData('users', users);
+  setData('enrollments', enrollments);
+  showToast('Removed', 'Student removed', 'success');
+  renderAdmin();
+}
+
+/* ============ CONTACT ============ */
+function submitContact(e) {
+  e.preventDefault();
+  const form = e.target;
+  const data = {
+    name: form.querySelector('input[type=text]').value,
+    email: form.querySelector('input[type=email]').value,
+    subject: form.querySelectorAll('input[type=text]')[1].value,
+    message: form.querySelector('textarea').value,
+    date: new Date().toISOString()
+  };
+  contacts.push(data);
+  setData('contacts', contacts);
+  form.reset();
+  showToast('Message Sent', 'We will get back to you within 24 hours', 'success');
+}
+
+function subscribeNewsletter(e) {
+  e.preventDefault();
+  e.target.reset();
+  showToast('Subscribed!', 'Welcome to our newsletter', 'success');
+}
+
+/* ============ TOAST ============ */
+function showToast(title, msg, type = 'success') {
+  const toast = document.getElementById('toast');
+  document.getElementById('toastTitle').textContent = title;
+  document.getElementById('toastMsg').textContent = msg;
+  document.getElementById('toastIcon').textContent = type === 'success' ? '✓' : '!';
+  toast.className = 'toast show ' + type;
+  setTimeout(() => toast.classList.remove('show'), 3500);
+}
+
+/* ============ CLOSE MODAL ON OUTSIDE CLICK ============ */
+document.getElementById('authModal').addEventListener('click', e => {
+  if (e.target.id === 'authModal') closeModal();
+});
+</script>
+</body>
+</html>
